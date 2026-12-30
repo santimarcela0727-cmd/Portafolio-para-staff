@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santiago | Portafolio Staff</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --negro:#080808;
+            --negro-claro:#141414;
+            --blanco:#ffffff;
+            --gris:#707070;
+            --gris-claro:#b8b8b8;
+            --borde:rgba(255,255,255,0.12);
+        }
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+        html{scroll-behavior:smooth}
+        body{background:var(--negro);color:var(--blanco);overflow-x:hidden;}
+
+        /* === NAVEGACIÓN === */
+        nav{
+            position:sticky;top:0;z-index:100;
+            backdrop-filter:blur(16px);
+            background:rgba(8,8,8,0.85);
+            border-bottom:1px solid var(--borde);
+            padding:18px 7%;
+            display:flex;justify-content:space-between;align-items:center;
+        }
+        .logo{
+            font-size:1.6rem;font-weight:800;letter-spacing:1px;color:var(--blanco);
+        }
+        .nav-links a{
+            color:var(--gris);text-decoration:none;margin-left:26px;font-weight:500;transition:color 0.25s ease;
+        }
+        .nav-links a:hover{color:var(--blanco);}
+
+        /* === HERO / INICIO === */
+        .hero{
+            min-height:90vh;
+            display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+            padding:60px 7%;
+        }
+        .hero h1{
+            font-size:clamp(2.6rem,7vw,4.5rem);
+            font-weight:800;
+            margin-bottom:20px;
+        }
+        .hero p{
+            color:var(--gris-claro);
+            font-size:1.2rem;
+            max-width:650px;
+            line-height:1.8;
+            margin-bottom:36px;
+        }
+        .boton-principal{
+            display:inline-block;
+            padding:15px 38px;
+            background:var(--blanco);color:var(--negro);
+            font-weight:700;text-decoration:none;border-radius:10px;
+            transition:transform 0.2s ease;
+        }
+        .boton-principal:hover{transform:translateY(-4px);}
+
+        /* === SECCIONES GENERALES === */
+        section{padding:90px 7%;}
+        .titulo-seccion{
+            font-size:clamp(1.9rem,4vw,2.7rem);
+            font-weight:700;
+            margin-bottom:45px;
+            padding-bottom:14px;
+            border-bottom:1px solid var(--borde);
+            display:inline-block;
+        }
+
+        /* === GRID DE TARJETAS === */
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(310px,1fr));
+            gap:28px;
+        }
+        .tarjeta{
+            background:var(--negro-claro);
+            border:1px solid var(--borde);
+            border-radius:14px;
+            padding:34px;
+            transition:all 0.25s ease;
+        }
+        .tarjeta:hover{
+            transform:translateY(-6px);
+            border-color:rgba(255,255,255,0.35);
+        }
+        .tarjeta h3{
+            font-size:1.35rem;
+            font-weight:700;
+            margin-bottom:14px;
+        }
+        .tarjeta p{
+            color:var(--gris-claro);
+            line-height:1.7;
+            font-size:0.98rem;
+        }
+
+        /* === HABILIDADES === */
+        .grid-habilidades{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
+            gap:16px;
+        }
+        .habilidad{
+            background:var(--negro-claro);
+            border:1px solid var(--borde);
+            border-radius:10px;
+            padding:20px 14px;
+            text-align:center;
+            transition:transform 0.2s ease;
+        }
+        .habilidad:hover{transform:translateY(-4px);}
+        .habilidad span{font-weight:600;color:var(--blanco);}
+
+        /* === PROYECTOS === */
+        .proyecto{
+            background:var(--negro-claro);
+            border:1px solid var(--borde);
+            border-radius:14px;
+            padding:34px;
+            margin-bottom:24px;
+        }
+        .proyecto h3{font-size:1.35rem;font-weight:700;margin-bottom:10px;}
+        .proyecto .etiqueta{
+            display:inline-block;
+            background:rgba(255,255,255,0.1);
+            padding:5px 12px;
+            border-radius:6px;
+            font-size:0.85rem;
+            color:var(--gris-claro);
+            margin-right:8px;
+            margin-bottom:10px;
+        }
+        .proyecto p{color:var(--gris-claro);line-height:1.7;}
+
+        /* === CONTACTO === */
+        .contacto{
+            background:var(--negro-claro);
+            border:1px solid var(--borde);
+            border-radius:14px;
+            padding:45px 35px;
+            text-align:center;
+            max-width:700px;
+            margin:0 auto;
+        }
+        .contacto h3{font-size:1.5rem;font-weight:700;margin-bottom:18px;}
+        .contacto p{color:var(--gris-claro);margin:10px 0;font-size:1.05rem;}
+        .contacto .dc{font-size:1.3rem;font-weight:800;margin-top:20px;}
+
+        /* === FOOTER === */
+        footer{
+            text-align:center;
+            padding:35px;
+            color:var(--gris);
+            font-size:0.9rem;
+            border-top:1px solid var(--borde);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">SANTIAGO</div>
+        <div class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#sobre">Sobre mí</a>
+            <a href="#experiencia">Experiencia</a>
+            <a href="#proyectos">Proyectos</a>
+            <a href="#habilidades">Habilidades</a>
+            <a href="#metas">Metas</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+    </nav>
+
+    <section class="hero" id="inicio">
+        <h1>¡Hola, soy Santiago!</h1>
+        <p>Administrador, desarrollador y configurador de servidores de Minecraft y Discord. Me dedico a crear comunidades seguras, organizadas y divertidas para todos los jugadores 🚀</p>
+        <a href="#contacto" class="boton-principal">Contáctame</a>
+    </section>
+
+    <section id="sobre">
+        <h2 class="titulo-seccion">👤 Sobre mí</h2>
+        <div class="grid">
+            <div class="tarjeta">
+                <h3>¿Quién soy?</h3>
+                <p>Soy un apasionado de las comunidades en línea, especialmente en Minecraft y Discord. Mi mayor objetivo es que cada persona que entre a un servidor se sienta bienvenida, escuchada y segura.</p>
+            </div>
+            <div class="tarjeta">
+                <h3>Mi forma de trabajar</h3>
+                <p>Soy responsable, paciente, justo y tengo buena comunicación. Siempre escucho a ambas partes antes de tomar cualquier decisión, manteniendo un ambiente positivo para toda la comunidad.</p>
+            </div>
+            <div class="tarjeta">
+                <h3>Información</h3>
+                <p><strong>📍 Ubicación:</strong> Colombia 🇨🇴<br><strong>⏱️ Disponibilidad:</strong> 4 a 5 horas diarias, más tiempo los fines de semana<br><strong>🗣️ Idioma:</strong> Español nativo</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="experiencia">
+        <h2 class="titulo-seccion">💼 Experiencia como Staff</h2>
+        <div class="grid">
+            <div class="tarjeta">
+                <h3>🇨🇴 Colombinos · Fundador</h3>
+                <p>Gestión completa del servidor: configuración de plugins, creación de reglas, organización de eventos, manejo del equipo de trabajo y atención directa a todos los jugadores.</p>
+            </div>
+            <div class="tarjeta">
+                <h3>⚙️ Zorath Network · Administrador</h3>
+                <p>Moderación general, gestión de tickets de soporte, configuración de bots antiraid, resolución de conflictos entre jugadores y redacción de manuales de convivencia.</p>
+            </div>
+            <div class="tarjeta">
+                <h3>🤝 EspolionMC · Co-Propietario</h3>
+                <p>Toma de decisiones importantes para el servidor, supervisión del equipo de staff y planificación de mejoras para toda la comunidad.</p>
+            </div>
+            <div class="tarjeta">
+                <h3>🛡️ LegendMC · Ayudante</h3>
+                <p>Mi primer acercamiento al mundo del staff, donde aprendí la importancia de tratar a cada jugador con respeto, paciencia y justicia.</p>
+            </div>
+            <div class="tarjeta">
+                <h3>🏗️ MineBoom · Ayudante</h3>
+                <p>Guía a jugadores nuevos, reporte de infracciones y apoyo en el chat para resolver dudas sobre mecánicas y reglas del servidor.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="proyectos">
+        <h2 class="titulo-seccion">📂 Proyectos personales</h2>
+        <div class="proyecto">
+            <h3>🔒 Sistema de tienda con ShopGUI+</h3>
+            <span class="etiqueta">Minecraft</span>
+            <span class="etiqueta">Plugins</span>
+            <span class="etiqueta">Permisos</span>
+            <p>Configuración completa de una tienda funcional para jugadores, ajuste de permisos con LuckPerms y solución de conflictos con otros plugins del servidor.</p>
+        </div>
+        <div class="proyecto">
+            <h3>🎫 Sistema de tickets en Discord</h3>
+            <span class="etiqueta">Discord</span>
+            <span class="etiqueta">Bots</span>
+            <span class="etiqueta">Soporte</span>
+            <p>Creación y organización de un sistema de soporte para que los jugadores puedan reportar problemas, hacer preguntas y recibir ayuda del equipo de staff.</p>
+        </div>
+        <div class="proyecto">
+            <h3>📜 Reglamento y manual de convivencia</h3>
+            <span class="etiqueta">Comunidad</span>
+            <span class="etiqueta">Organización</span>
+            <p>Redacción de reglas claras, justas y fáciles de entender para mantener el orden y el buen ambiente dentro del servidor.</p>
+        </div>
+    </section>
+
+    <section id="habilidades">
+        <h2 class="titulo-seccion">🛠️ Habilidades</h2>
+        <div class="grid-habilidades">
+            <div class="habilidad"><span>🎮 Moderación</span></div>
+            <div class="habilidad"><span>📋 Gestión de Tickets</span></div>
+            <div class="habilidad"><span>🤖 Bots de Discord</span></div>
+            <div class="habilidad"><span>📝 Redacción de Reglas</span></div>
+            <div class="habilidad"><span>⚔️ Protección Anti-Raid</span></div>
+            <div class="habilidad"><span>⛏️ Configuración de Plugins</span></div>
+            <div class="habilidad"><span>💬 Atención al jugador</span></div>
+            <div class="habilidad"><span>📢 Organización de Eventos</span></div>
+            <div class="habilidad"><span>👥 Trabajo en equipo</span></div>
+            <div class="habilidad"><span>🔧 Resolución de conflictos</span></div>
+        </div>
+    </section>
+
+    <section id="metas">
+        <h2 class="titulo-seccion">🎯 Metas como Staff</h2>
+        <div class="grid">
+            <div class="tarjeta">
+                <h3>¿Qué busco aportar?</h3>
+                <p>✅ Mantener un ambiente respetuoso y seguro para todos los jugadores<br>✅ Resolver problemas de forma rápida, justa y tranquila<br>✅ Aprender cosas nuevas y mejorar cada día<br>✅ Ser un miembro confiable para todo el equipo<br>✅ Escuchar siempre a la comunidad y mejorar la experiencia de todos</p>
+            </div>
+            <div class="tarjeta">
+                <h3>Lo que quiero aprender</h3>
+                <p>📖 Desarrollo básico de plugins<br>🌐 Mejorar la organización de comunidades grandes<br>💡 Nuevas ideas para eventos y actividades<br>🔧 Configuración avanzada de servidores</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <h2 class="titulo-seccion" style="text-align:center;display:block;">📬 Contacto</h2>
+        <div class="contacto">
+            <h3>¡Hablemos!</h3>
+            <p>Si necesitas un staff, administrador, configurador o simplemente quieres hablar sobre servidores, no dudes en escribirme.</p>
+            <p class="dc">💬 Discord: santividal0727</p>
+            <p style="margin-top:22px;font-style:italic;color:var(--gris);">"El éxito es la suma de pequeños esfuerzos repetidos día tras día." 💪</p>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Santiago — Todos los derechos reservados<br>
+        Hecho con dedicación y mucho ❤️ para la comunidad
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(enlace => {
+            enlace.addEventListener('click', e => {
+                e.preventDefault();
+                document.querySelector(enlace.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+            });
+        });
+    </script>
+</body>
+</html>
